@@ -34,3 +34,28 @@ amit már használtam is. Saját felhasználóm van, ssh kulcs, jelszavas belép
 - A lemeznél a foglalt és a szabad összege kevesebb az összesnél, mert az ext4 kb. 5%-ot félretesz a root felhasználónak.
 - A `df -h` felfelé kerekít, ezért 0,1 GB-tal többet mutathat, mint a program.
 - A színkódokat csak terminálban érdemes kiírni, fájlba irányításnál nem.
+
+
+### README megírása és feltöltése GitHubra
+
+**Mit csináltam:**
+- Claude Code-dal megírattam a `README.md`-t: mit csinál a program, honnan veszi az adatokat, hogyan kell futtatni, mit jelentenek a színek, hogyan épül fel a kód, és mit lehetne még hozzáadni.
+- A példa kimenethez a programot `NO_COLOR=1 ./allapot.py` paranccsal futtattuk, hogy ne kerüljenek színkódok a szövegbe.
+- A README-ben először egy helyőrző állt a tároló címe helyén (`<a tároló címe>`). A `git remote -v` parancs megmutatta a valódi címet (`git@github.com:botondcsikos/szerver-allapot.git`), ezt írtuk be helyette.
+- Commit és feltöltés:
+  1. `git add README.md` – kijelöljük a változást a commitba.
+  2. `git commit -m "README: részletes leírás a programról"` – elmentjük a verziót a gépen.
+  3. `git push origin main` – feltöltjük a GitHubra (`origin` a GitHub-tároló neve, `main` az ág).
+
+**Mit tanultam:**
+- A `README.md` a projekt „bemutatkozó oldala”: a GitHub automatikusan megjeleníti a tároló főoldalán. Markdown formátumú (`#` címsor, `-` lista, ``` kódblokk, `|` táblázat).
+- Jó README-be nemcsak az kerül, *mit* csinál a program, hanem a *miért* is (pl. miért a `MemAvailable`-t használjuk), így más is megérti, és később én is.
+- A `git remote -v` megmutatja, hova tölt fel a git. Mivel SSH-címet használ (`git@github.com:...`), a feltöltéshez a korábban beállított SSH-kulcsot használja, jelszó nem kell.
+- A commit csak a saját gépen menti a verziót, a GitHubra csak a `push` után kerül fel.
+
+**Mi nem ment / kérdések Claude-hoz:**
+- Nem volt gond, a push elsőre sikerült.
+
+**Jegyzet:**
+- A tároló: https://github.com/botondcsikos/szerver-allapot
+- README commit: `2ebdacf`
